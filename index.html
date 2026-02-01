@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Master | Special, Hidden & Backup Links</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+    <nav class="p-6 border-b border-white/10 mb-8">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold gradient-text flex items-center gap-2">
+                <i class="fas fa-link"></i> LinkMaster Pro
+            </h1>
+            <div class="flex gap-4">
+                <span class="text-xs bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full border border-blue-500/30">100% Secure</span>
+                <span class="text-xs bg-green-500/20 text-green-400 px-3 py-1 rounded-full border border-green-500/30">Live Cloud</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 max-w-5xl">
+        <div class="grid md:grid-cols-2 gap-8">
+            
+            <!-- Section 1: Hidden Link Generator -->
+            <section class="glass-card p-6 rounded-2xl shadow-xl">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-purple-500/20 flex items-center justify-center rounded-lg text-purple-400">
+                        <i class="fas fa-user-secret text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold">Hidden Link Generator</h2>
+                        <p class="text-sm text-slate-400">Mask your destination URL using encoding.</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-slate-300">Target URL</label>
+                        <input type="url" id="hiddenInput" placeholder="https://example.com/sensitive-data" 
+                            class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 outline-none transition-all">
+                    </div>
+                    <button onclick="generateHiddenLink()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-lg transition-all transform active:scale-95">
+                        Generate Hidden Link
+                    </button>
+                    
+                    <div id="hiddenResult" class="hidden mt-4 p-4 bg-slate-900 rounded-lg border border-purple-500/30">
+                        <p class="text-xs text-slate-500 mb-2 uppercase font-bold tracking-wider">Encrypted Link</p>
+                        <div class="flex items-center gap-2">
+                            <input readonly id="hiddenOutput" class="bg-transparent border-none w-full text-purple-300 text-sm focus:ring-0">
+                            <button onclick="copyToClipboard('hiddenOutput')" class="text-slate-400 hover:text-white transition-colors">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Special Link Stylizer -->
+            <section class="glass-card p-6 rounded-2xl shadow-xl">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-blue-500/20 flex items-center justify-center rounded-lg text-blue-400">
+                        <i class="fas fa-magic text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold">Special Link Online</h2>
+                        <p class="text-sm text-slate-400">Create aesthetic and customized links.</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-slate-300">Base URL</label>
+                        <input type="text" id="specialInput" placeholder="my-awesome-resource" 
+                            class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="styleLink('fancy')" class="text-xs bg-slate-800 hover:bg-slate-700 p-2 rounded border border-slate-600">Fancy ✧</button>
+                        <button onclick="styleLink('tech')" class="text-xs bg-slate-800 hover:bg-slate-700 p-2 rounded border border-slate-600">Tech [ ]</button>
+                        <button onclick="styleLink('emoji')" class="text-xs bg-slate-800 hover:bg-slate-700 p-2 rounded border border-slate-600">Emoji 🚀</button>
+                        <button onclick="styleLink('clean')" class="text-xs bg-slate-800 hover:bg-slate-700 p-2 rounded border border-slate-600">Clean ✦</button>
+                    </div>
+                    
+                    <div id="specialResult" class="hidden mt-4 p-4 bg-slate-900 rounded-lg border border-blue-500/30">
+                        <p class="text-xs text-slate-500 mb-2 uppercase font-bold tracking-wider">Styled Output</p>
+                        <div class="flex items-center gap-2">
+                            <span id="specialOutput" class="text-blue-300 font-mono text-sm break-all"></span>
+                            <button onclick="copyToClipboardText('specialOutput')" class="ml-auto text-slate-400 hover:text-white transition-colors">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Backup Link Cloud (Full Width) -->
+            <section class="glass-card p-8 rounded-2xl shadow-xl md:col-span-2">
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-emerald-500/20 flex items-center justify-center rounded-xl text-emerald-400">
+                            <i class="fas fa-cloud text-2xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Backup Link Cloud 100%</h2>
+                            <p class="text-sm text-slate-400">Store multiple mirrors for your files to ensure 100% uptime.</p>
+                        </div>
+                    </div>
+                    <button onclick="addMirrorField()" class="bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600/30 px-4 py-2 rounded-lg border border-emerald-500/30 transition-all">
+                        <i class="fas fa-plus mr-2"></i> Add Mirror
+                    </button>
+                </div>
+
+                <div id="mirrorContainer" class="space-y-4 mb-6">
+                    <div class="flex gap-3 items-center mirror-row">
+                        <span class="text-slate-500 font-bold w-8 text-center">1</span>
+                        <input type="url" placeholder="Primary Cloud Link (e.g. Google Drive)" 
+                            class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                    <div class="flex gap-3 items-center mirror-row">
+                        <span class="text-slate-500 font-bold w-8 text-center">2</span>
+                        <input type="url" placeholder="Backup Mirror 1 (e.g. Mediafire)" 
+                            class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-4 items-center justify-between p-6 bg-slate-900/50 rounded-xl border border-white/5">
+                    <div class="text-center md:text-left">
+                        <h3 class="font-bold text-lg">Generate Redundant Bundle</h3>
+                        <p class="text-sm text-slate-500">Creates a single "Smart Link" that contains all mirrors.</p>
+                    </div>
+                    <button onclick="generateCloudLink()" class="w-full md:w-auto px-10 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl shadow-lg shadow-emerald-900/20 transition-all uppercase tracking-widest">
+                        Create Cloud Backup
+                    </button>
+                </div>
+
+                <div id="cloudResult" class="hidden mt-8">
+                    <div class="bg-emerald-900/20 p-6 rounded-xl border border-emerald-500/30">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-emerald-400 font-bold">Your Backup Bundle is Live!</span>
+                            <span class="text-xs text-slate-500">Status: Redundancy Active</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-slate-950 p-4 rounded-lg mb-4">
+                            <code id="cloudOutput" class="text-emerald-300 text-sm break-all flex-1"></code>
+                            <button onclick="copyToClipboard('cloudOutput')" class="p-2 bg-emerald-600 rounded text-white hover:bg-emerald-500">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div id="mirrorList" class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-4">
+                            <!-- Managed mirrors will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 right-8 bg-white text-slate-900 px-6 py-3 rounded-xl font-bold shadow-2xl transition-all translate-y-24 opacity-0 z-50">
+        Copied to clipboard!
+    </div>
+
+    <script>
+        // Hidden Link Logic
+        function generateHiddenLink() {
+            const input = document.getElementById('hiddenInput').value;
+            if (!input) return alert('Please enter a URL');
+            
+            // Using a fake domain + base64 for simulation
+            const encoded = btoa(input);
+            const finalLink = `https://link-protector.io/v/safe?h=${encoded}`;
+            
+            document.getElementById('hiddenOutput').value = finalLink;
+            document.getElementById('hiddenResult').classList.remove('hidden');
+        }
+
+        // Special Link Logic
+        function styleLink(type) {
+            const input = document.getElementById('specialInput').value;
+            if (!input) return alert('Please enter text or a slug');
+            
+            let result = '';
+            const domain = "link.master/";
+            
+            switch(type) {
+                case 'fancy':
+                    result = domain + "✧-" + input.toLowerCase().replace(/\s+/g, '-') + "-✧";
+                    break;
+                case 'tech':
+                    result = domain + "{" + input.toUpperCase() + "}_PRO_v1";
+                    break;
+                case 'emoji':
+                    result = domain + "🚀-" + input + "-🔥";
+                    break;
+                case 'clean':
+                    result = domain + "secure/" + input.toLowerCase() + "/verified";
+                    break;
+            }
+            
+            document.getElementById('specialOutput').innerText = result;
+            document.getElementById('specialResult').classList.remove('hidden');
+        }
+
+        // Backup Link Cloud Logic
+        let mirrorCount = 2;
+        function addMirrorField() {
+            mirrorCount++;
+            const container = document.getElementById('mirrorContainer');
+            const div = document.createElement('div');
+            div.className = 'flex gap-3 items-center mirror-row opacity-0 transition-opacity duration-300';
+            div.innerHTML = `
+                <span class="text-slate-500 font-bold w-8 text-center">${mirrorCount}</span>
+                <input type="url" placeholder="Additional Mirror ${mirrorCount-1}" 
+                    class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none">
+            `;
+            container.appendChild(div);
+            setTimeout(() => div.classList.remove('opacity-0'), 10);
+        }
+
+        function generateCloudLink() {
+            const inputs = document.querySelectorAll('#mirrorContainer input');
+            const urls = Array.from(inputs).map(i => i.value).filter(v => v !== '');
+            
+            if (urls.length === 0) return alert('Add at least one link!');
+            
+            // Simulating a cloud bundle ID
+            const bundleId = Math.random().toString(36).substring(2, 10).toUpperCase();
+            const bundleLink = `https://cloud-backup.io/bundle/${bundleId}`;
+            
+            const output = document.getElementById('cloudOutput');
+            output.innerText = bundleLink;
+            
+            const list = document.getElementById('mirrorList');
+            list.innerHTML = '';
+            urls.forEach((url, idx) => {
+                const item = document.createElement('div');
+                item.className = 'text-xs bg-slate-900/50 p-2 rounded flex justify-between items-center border border-white/5';
+                item.innerHTML = `
+                    <span class="truncate text-slate-400 mr-2"><i class="fas fa-check-circle text-emerald-500 mr-1"></i> Mirror ${idx+1}: ${url}</span>
+                    <span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-1 rounded border border-emerald-500/20">ACTIVE</span>
+                `;
+                list.appendChild(item);
+            });
+
+            document.getElementById('cloudResult').classList.remove('hidden');
+            document.getElementById('cloudResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Helpers
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).value || document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast();
+            });
+        }
+
+        function copyToClipboardText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast();
+            });
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
